@@ -1,0 +1,9 @@
+{
+  "id": "nonogram", "version": "1.0.0", "api": 1,
+  "title": {"en": "Nonogram", "ru": "Нонограмма"},
+  "names": ["нонограм", "японский кроссворд", "японск", "nonogram", "picross"],
+  "summary": {"en": "A picture hidden in a grid: the numbers say which cells to fill", "ru": "Картинка, спрятанная в сетке: числа подсказывают, какие клетки закрасить"},
+  "variants": "", "input": "none",
+  "usesDifficulty": true, "usesSeed": true, "hasAnswers": true,
+  "license": "MIT", "author": "Sapphire"
+}

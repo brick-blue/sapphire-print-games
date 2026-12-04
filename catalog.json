@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "sequence": 3,
+  "games": [
+    {
+      "id": "nonogram",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Nonogram",
+        "ru": "Нонограмма"
+      },
+      "names": [
+        "нонограм",
+        "японский кроссворд",
+        "японск",
+        "nonogram",
+        "picross"
+      ],
+      "summary": {
+        "en": "A picture hidden in a grid: the numbers say which cells to fill",
+        "ru": "Картинка, спрятанная в сетке: числа подсказывают, какие клетки закрасить"
+      },
+      "variants": "",
+      "input": "none",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/nonogram/1.0.0/game.js",
+        "sha256": "6e4c795ae0c244ede713132d1a7ef3bcf67eb108a1b444fc7075a215e6f4a0f9",
+        "size": 5770
+      }
+    },
+    {
+      "id": "wordsearch",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Word Search",
+        "ru": "Филворд"
+      },
+      "names": [
+        "филворд",
+        "поиск слов",
+        "найди слова",
+        "word search",
+        "wordsearch"
+      ],
+      "summary": {
+        "en": "Words hidden in a square of letters, on a theme you name",
+        "ru": "Слова, спрятанные в квадрате букв, на заданную тему"
+      },
+      "variants": "",
+      "input": "words",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/wordsearch/1.0.0/game.js",
+        "sha256": "b0db7ffd523017b4f78404537dfa5e55889260db4617313958308beae290dd47",
+        "size": 4433
+      }
+    }
+  ],
+  "revoked": []
+}

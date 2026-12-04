@@ -1,0 +1,46 @@
+# Printed games: the catalog and its modules
+
+What Sapphire's Printed Games skill can be given without a new version of the app. This folder is what's published
+as `github.com/brick-blue/sapphire-print-games` (the app reads `catalog.json`, `catalog.json.sig` and the modules from
+its `main` branch). The design: `docs/design/print-games.md`.
+
+## A game
+
+- `games/<id>/game.json` — what it's called and what it uses (title, the words it's asked for by, whether it takes a
+  difficulty, a number, answers, words from the model).
+- `games/<id>/<version>/game.js` — its module: one file, no imports, at most 256 KB, that defines
+
+  ```js
+  function level(input, random) { … return { subtitle, rule, note, field, answer }; }
+  ```
+
+  `input`: `{ api, seed, difficulty: "easy|medium|hard", variant, language: "ru|en", words: [{word, clue}], paper }`.
+  `field` and `answer` are drawings: `{ height, items }`, made with `sapphire.canvas(input.paper)` (see
+  `sdk/sapphire.js`: `text`, `label`, `grid`, `line`, `fill`, `space`, `done`). Units are the printer's dots (8 to a
+  millimetre); words are at least 18 dots, a letter alone in a cell at least 12.
+
+  A module has no network, no clock, no storage and nothing of the app's. Its chance comes from `random` (and
+  `Math.random`), which is the seed's: the same number makes the same sheet. To say it can't make a level
+  (words missing), it throws `new Error("…")` — the words reach the model.
+
+The app draws the heading, the number, the line to cut along and the sheet of answers; a module draws the field and
+the answer only. Everything it gives back is checked before it's drawn (nothing beside the paper, nothing too small,
+not too much).
+
+## Publishing
+
+```
+./publish.py            # catalog.json with the next sequence number, signed
+./publish.py --check    # the catalog is the games as they are, and its signature holds
+```
+
+The signature is Ed25519 over the catalog's bytes, by the developer's key (`~/.sapphire/print-games-signing.key`, in
+no repository). The app trusts two public keys (`PrintGameCatalog.trustedKeys`: the one in use and a spare). The
+catalog names each module's length and SHA-256, so a module is trusted through it.
+
+- A new version of a game: a new `<version>` folder and the version in `game.json`; the app replaces the one it has.
+- To withdraw a version: add `"<id>@<version>"` to `revoked` in `catalog.json`, then publish; the app removes it.
+- The sequence number only goes up: the app refuses a catalog older than one it has seen.
+
+The modules are run for real, in the app's sandbox, by `DeviceKitTests/PrintGameModuleTests` (the same number gives
+the same sheet; the sheet fits each paper; a module that never finishes is stopped).

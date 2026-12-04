@@ -1,0 +1,9 @@
+{
+  "id": "wordsearch", "version": "1.0.0", "api": 1,
+  "title": {"en": "Word Search", "ru": "Филворд"},
+  "names": ["филворд", "поиск слов", "найди слова", "word search", "wordsearch"],
+  "summary": {"en": "Words hidden in a square of letters, on a theme you name", "ru": "Слова, спрятанные в квадрате букв, на заданную тему"},
+  "variants": "", "input": "words",
+  "usesDifficulty": true, "usesSeed": true, "hasAnswers": true,
+  "license": "MIT", "author": "Sapphire"
+}
