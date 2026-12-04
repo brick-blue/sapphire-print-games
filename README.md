@@ -11,7 +11,7 @@ its `main` branch). The design: `docs/design/print-games.md`.
 - `games/<id>/<version>/game.js` — its module: one file, no imports, at most 256 KB, that defines
 
   ```js
-  function level(input, random) { … return { subtitle, rule, note, field, answer }; }
+  function level(input, random) { … return { subtitle, rule, note, plain, field, answer }; }
   ```
 
   `input`: `{ api, seed, difficulty: "easy|medium|hard", variant, language: "ru|en", words: [{word, clue}], paper }`.
@@ -24,7 +24,7 @@ its `main` branch). The design: `docs/design/print-games.md`.
   (words missing), it throws `new Error("…")` — the words reach the model.
 
 The app draws the heading, the number, the line to cut along and the sheet of answers; a module draws the field and
-the answer only. Everything it gives back is checked before it's drawn (nothing beside the paper, nothing too small,
+the answer only. `plain: true` leaves the heading, the number and the rule off: the sheet is the field alone. Everything it gives back is checked before it's drawn (nothing beside the paper, nothing too small,
 not too much).
 
 ## Checking

@@ -54,8 +54,6 @@ function level(input) {
   field.space(6);
 
   return {
-    subtitle: written,
-    rule: russian ? 'Для развлечения: нумерология — не наука и не прогноз.' : 'For fun: numerology is neither science nor forecast.',
     field: field.done(),
     data: { day: date.day, month: date.month, year: date.year, numbers, cells: counts },
   };

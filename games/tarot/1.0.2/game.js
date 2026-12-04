@@ -1,5 +1,5 @@
 // Tarot: cards drawn from the number — a spread of one to ten — printed as the Rider–Waite–Smith line drawings, with a
-// reading under them when the model has written one. The cards are told first; the reading comes in a second call.
+// reading under them when the model has written one. Nothing else is on the sheet: no heading, no number. The cards are told first; the reading comes in a second call.
 function level(input, random) {
   const russian = input.language === 'ru';
   const said = input.variant || '';
@@ -31,15 +31,15 @@ function level(input, random) {
 
   const deck = random.shuffle(Array.from({ length: majorOnly ? 22 : 78 }, (_, index) => index));
   const cards = deck.slice(0, count).map((index) => ({ index, reversed: !upright && random.below(3) === 0 }));
-  const told = (language) => cards.map((card, at) => (at + 1) + '. ' + name(card.index, language)
-    + (card.reversed ? (language === 'ru' ? ' (перевёрнутая)' : ' (reversed)') : '')).join('; ');
+  const label = (card, language) => name(card.index, language) + (card.reversed ? (language === 'ru' ? ' (перевёрнутая)' : ' (reversed)') : '');
+  const told = (language) => cards.map((card) => label(card, language)).join('; ');
 
   const reading = String(input.text || '').trim();
   if (!reading && !cardsOnly) {
     // Nothing is printed yet: the cards are told, and the reading is asked for.
     throw new Error('next: Nothing is printed yet — this was the draw. Cards for number ' + input.seed + ': ' + told('en') + '. Do not answer the user yet. '
-      + 'Write a reading of exactly these cards in the user\'s language (plain text, under 1200 characters, as entertainment: no predictions about health, '
-      + 'money or death), then call print_game again with preset tarot, seed ' + input.seed + ', the same variant and action, and text: the reading. '
+      + 'Write what exactly these cards mean, in the user\'s language and in this order: each card\'s name, then its meaning (plain text, under 1200 '
+      + 'characters; nothing else — no heading, no introduction, no disclaimer, no closing words), then call print_game again with preset tarot, seed ' + input.seed + ', the same variant and action, and text: the reading. '
       + '(For the cards alone, add "cards only" to the variant.)');
   }
 
@@ -54,20 +54,16 @@ function level(input, random) {
   cards.forEach((card, at) => {
     canvas.image('tarot-rws', card.index, left, canvas.y, width, height, { turn: card.reversed ? 180 : 0 });
     canvas.space(height + 6);
-    canvas.text((at + 1) + '. ' + name(card.index, language) + (card.reversed ? (russian ? ' (перевёрнутая)' : ' (reversed)') : ''), sapphire.type.small,
-      { bold: true, align: 'center' });
+    canvas.text(label(card, language), sapphire.type.small, { bold: true, align: 'center' });
     canvas.space(14);
   });
   if (reading) {
-    canvas.text(russian ? 'Толкование' : 'Reading', sapphire.type.base, { bold: true });
-    canvas.space(4);
     canvas.text(reading, sapphire.type.small);
     canvas.space(8);
   }
 
   return {
-    subtitle: russian ? 'карт: ' + count : count + (count === 1 ? ' card' : ' cards'),
-    rule: russian ? 'Для развлечения, не предсказание.' : 'For fun, not a forecast.',
+    plain: true,
     note: 'the cards: ' + told('en'),
     field: canvas.done(),
     data: { cards, count, majorOnly, upright, reading },

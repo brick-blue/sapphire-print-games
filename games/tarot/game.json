@@ -1,5 +1,5 @@
 {
-  "id": "tarot", "version": "1.0.1", "api": 2,
+  "id": "tarot", "version": "1.0.2", "api": 2,
   "title": {"en": "Tarot", "ru": "Таро"},
   "names": ["таро", "tarot", "расклад"],
   "summary": {"en": "A spread of tarot cards with a reading. The first call tells the cards drawn and prints nothing; then call again with the same seed and text: your reading of them", "ru": "Расклад карт Таро с толкованием"},

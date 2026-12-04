@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "sequence": 7,
+  "sequence": 8,
   "games": [
     {
       "id": "akari",
@@ -293,7 +293,7 @@
     },
     {
       "id": "pythagorean",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "api": 1,
       "title": {
         "en": "Pythagorean Square",
@@ -320,9 +320,9 @@
       "author": "Sapphire",
       "bundled": false,
       "file": {
-        "path": "games/pythagorean/1.0.0/game.js",
-        "sha256": "adbeafed944ae7d0370ad9fce9aa91b63aa5cd2ecf8be8860b3839baed29813c",
-        "size": 5294
+        "path": "games/pythagorean/1.0.1/game.js",
+        "sha256": "976a6bdd0d7bc84a5384bcead5e15c6c2f8c9b682d1b7cdcadf9a86eddecaf03",
+        "size": 5093
       }
     },
     {
@@ -389,7 +389,7 @@
     },
     {
       "id": "tarot",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "api": 2,
       "title": {
         "en": "Tarot",
@@ -416,9 +416,9 @@
       "license": "MIT",
       "author": "Sapphire",
       "file": {
-        "path": "games/tarot/1.0.1/game.js",
-        "sha256": "a1551a395b204c8cbc0a92d812e1ccb943bcea26464198b42650fc4a1900894e",
-        "size": 5152
+        "path": "games/tarot/1.0.2/game.js",
+        "sha256": "b70607b34706db9b47f3b59a1f029e60885c8bb12375a882388be3d31298ccf0",
+        "size": 4887
       }
     },
     {
