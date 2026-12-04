@@ -1,0 +1,26 @@
+{
+  "id": "tictactoe",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Tic-tac-toe",
+    "ru": "Крестики-нолики"
+  },
+  "names": [
+    "крестик",
+    "нолик",
+    "tic",
+    "noughts"
+  ],
+  "summary": {
+    "en": "A field to play on",
+    "ru": "Поле для игры"
+  },
+  "variants": "classic, 4x4, ultimate, order and chaos",
+  "input": "none",
+  "usesDifficulty": false,
+  "usesSeed": false,
+  "hasAnswers": false,
+  "license": "MIT",
+  "author": "Sapphire"
+}

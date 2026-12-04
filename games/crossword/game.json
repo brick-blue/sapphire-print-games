@@ -1,0 +1,24 @@
+{
+  "id": "crossword",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Crossword",
+    "ru": "Кроссворд"
+  },
+  "names": [
+    "кроссворд",
+    "crossword"
+  ],
+  "summary": {
+    "en": "Words that cross, with clues, on a theme you name",
+    "ru": "Пересекающиеся слова с подсказками на заданную тему"
+  },
+  "variants": "",
+  "input": "words",
+  "usesDifficulty": true,
+  "usesSeed": true,
+  "hasAnswers": true,
+  "license": "MIT",
+  "author": "Sapphire"
+}

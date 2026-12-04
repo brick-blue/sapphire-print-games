@@ -1,0 +1,28 @@
+{
+  "id": "math",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Sums",
+    "ru": "Примеры"
+  },
+  "names": [
+    "пример",
+    "математ",
+    "арифмет",
+    "math",
+    "arithmetic",
+    "счет"
+  ],
+  "summary": {
+    "en": "Sums to work out, for a school grade",
+    "ru": "Примеры для школьного класса"
+  },
+  "variants": "the school grade, \"3 класс\"",
+  "input": "none",
+  "usesDifficulty": true,
+  "usesSeed": true,
+  "hasAnswers": true,
+  "license": "MIT",
+  "author": "Sapphire"
+}

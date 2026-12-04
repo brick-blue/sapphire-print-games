@@ -1,7 +1,130 @@
 {
   "format": 1,
-  "sequence": 3,
+  "sequence": 4,
   "games": [
+    {
+      "id": "battleship",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Sea Battle",
+        "ru": "Морской бой"
+      },
+      "names": [
+        "морск",
+        "battleship",
+        "корабл",
+        "sea battle"
+      ],
+      "summary": {
+        "en": "A player's sheet with both fields",
+        "ru": "Лист игрока с двумя полями"
+      },
+      "variants": "filled (the ships already placed on the player's field)",
+      "input": "none",
+      "usesDifficulty": false,
+      "usesSeed": false,
+      "hasAnswers": false,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/battleship/1.0.0/game.js",
+        "sha256": "c860803a1679e966754ed54fd2a37bf8e12e3fd1a860d6149aa2de8813be1464",
+        "size": 4152
+      }
+    },
+    {
+      "id": "crossword",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Crossword",
+        "ru": "Кроссворд"
+      },
+      "names": [
+        "кроссворд",
+        "crossword"
+      ],
+      "summary": {
+        "en": "Words that cross, with clues, on a theme you name",
+        "ru": "Пересекающиеся слова с подсказками на заданную тему"
+      },
+      "variants": "",
+      "input": "words",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/crossword/1.0.0/game.js",
+        "sha256": "ddd726a23d2d9916abed8fe5bce902515b4fd50de0c0d542da9d5339178edafb",
+        "size": 8672
+      }
+    },
+    {
+      "id": "math",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Sums",
+        "ru": "Примеры"
+      },
+      "names": [
+        "пример",
+        "математ",
+        "арифмет",
+        "math",
+        "arithmetic",
+        "счет"
+      ],
+      "summary": {
+        "en": "Sums to work out, for a school grade",
+        "ru": "Примеры для школьного класса"
+      },
+      "variants": "the school grade, \"3 класс\"",
+      "input": "none",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/math/1.0.0/game.js",
+        "sha256": "c1caae1ba2a7634c39f63b4fbc8e9756dad8add2e210ccfcd5de0b04f2fd97bc",
+        "size": 3347
+      }
+    },
+    {
+      "id": "maze",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Maze",
+        "ru": "Лабиринт"
+      },
+      "names": [
+        "лабиринт",
+        "maze",
+        "labyrinth"
+      ],
+      "summary": {
+        "en": "One way through, top to bottom",
+        "ru": "Один путь сверху вниз"
+      },
+      "variants": "",
+      "input": "none",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/maze/1.0.0/game.js",
+        "sha256": "28d43da901376835b19f83c6187a919559e149bfa87f93c3b0140a6caf452424",
+        "size": 4760
+      }
+    },
     {
       "id": "nonogram",
       "version": "1.0.0",
@@ -32,6 +155,66 @@
         "path": "games/nonogram/1.0.0/game.js",
         "sha256": "6e4c795ae0c244ede713132d1a7ef3bcf67eb108a1b444fc7075a215e6f4a0f9",
         "size": 5770
+      }
+    },
+    {
+      "id": "sudoku",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Sudoku",
+        "ru": "Судоку"
+      },
+      "names": [
+        "судоку",
+        "sudoku"
+      ],
+      "summary": {
+        "en": "A 9×9 puzzle with one solution",
+        "ru": "Головоломка 9×9 с единственным решением"
+      },
+      "variants": "",
+      "input": "none",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/sudoku/1.0.0/game.js",
+        "sha256": "3ced9c0075a514364eee61fcbd0588fede14f95b61f8ef80f463d727de15e32a",
+        "size": 4280
+      }
+    },
+    {
+      "id": "tictactoe",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Tic-tac-toe",
+        "ru": "Крестики-нолики"
+      },
+      "names": [
+        "крестик",
+        "нолик",
+        "tic",
+        "noughts"
+      ],
+      "summary": {
+        "en": "A field to play on",
+        "ru": "Поле для игры"
+      },
+      "variants": "classic, 4x4, ultimate, order and chaos",
+      "input": "none",
+      "usesDifficulty": false,
+      "usesSeed": false,
+      "hasAnswers": false,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/tictactoe/1.0.0/game.js",
+        "sha256": "fbbdf6e65c6abd22543860ed606fc3507343058021bd71801d7e3fc0032caa7a",
+        "size": 2490
       }
     },
     {

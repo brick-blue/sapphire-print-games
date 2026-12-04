@@ -1,0 +1,26 @@
+{
+  "id": "battleship",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Sea Battle",
+    "ru": "Морской бой"
+  },
+  "names": [
+    "морск",
+    "battleship",
+    "корабл",
+    "sea battle"
+  ],
+  "summary": {
+    "en": "A player's sheet with both fields",
+    "ru": "Лист игрока с двумя полями"
+  },
+  "variants": "filled (the ships already placed on the player's field)",
+  "input": "none",
+  "usesDifficulty": false,
+  "usesSeed": false,
+  "hasAnswers": false,
+  "license": "MIT",
+  "author": "Sapphire"
+}

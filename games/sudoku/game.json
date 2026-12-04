@@ -1,0 +1,24 @@
+{
+  "id": "sudoku",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Sudoku",
+    "ru": "Судоку"
+  },
+  "names": [
+    "судоку",
+    "sudoku"
+  ],
+  "summary": {
+    "en": "A 9×9 puzzle with one solution",
+    "ru": "Головоломка 9×9 с единственным решением"
+  },
+  "variants": "",
+  "input": "none",
+  "usesDifficulty": true,
+  "usesSeed": true,
+  "hasAnswers": true,
+  "license": "MIT",
+  "author": "Sapphire"
+}

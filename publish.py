@@ -12,6 +12,8 @@ that is what the app trusts. The private key is the developer's and is in no rep
 import argparse, base64, hashlib, json, os, pathlib, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
+# The copy that comes inside the app (so the games work with no network); there only in the app's own repository.
+APP = HERE.parent.parent / "ios/Packages/SapphireKit/Sources/Presentation/Resources/PrintGames"
 OPENSSL = os.environ.get("OPENSSL", "/opt/homebrew/bin/openssl")
 LARGEST = 256 * 1024
 
@@ -56,12 +58,26 @@ def main():
         print(f"ok: sequence {before['sequence']}, {len(before['games'])} games, signed by {public_key(arguments.key)}")
         return
 
+    # Every game is run and checked before anything is signed.
+    if subprocess.run(["node", str(HERE / "check.js")]).returncode != 0:
+        sys.exit("a game didn't pass its checks: nothing was signed")
     made = {"format": 1, "sequence": before.get("sequence", 0) + 1, "games": games(), "revoked": before.get("revoked", [])}
     catalog.write_text(json.dumps(made, ensure_ascii=False, indent=2) + "\n")
     with tempfile.NamedTemporaryFile() as raw:
         subprocess.run([OPENSSL, "pkeyutl", "-sign", "-inkey", arguments.key, "-rawin", "-in", str(catalog), "-out", raw.name], check=True)
         signature.write_text(base64.b64encode(pathlib.Path(raw.name).read_bytes()).decode() + "\n")
     print(f"catalog.json: sequence {made['sequence']}, {len(made['games'])} games; signed by {public_key(arguments.key)}")
+    if APP.parent.exists():
+        import shutil
+        shutil.rmtree(APP, ignore_errors=True)
+        APP.mkdir(parents=True)
+        shutil.copy(catalog, APP / "catalog.json")
+        shutil.copy(signature, APP / "catalog.json.sig")
+        for game in made["games"]:
+            target = APP / game["file"]["path"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(HERE / game["file"]["path"], target)
+        print(f"copied into the app: {APP.relative_to(HERE.parent.parent)}")
 
 
 if __name__ == "__main__":

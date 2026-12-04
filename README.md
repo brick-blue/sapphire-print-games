@@ -27,6 +27,19 @@ The app draws the heading, the number, the line to cut along and the sheet of an
 the answer only. Everything it gives back is checked before it's drawn (nothing beside the paper, nothing too small,
 not too much).
 
+## Checking
+
+```
+node check.js            # every game, as the app runs it
+node check.js sudoku     # one
+```
+
+Each game is run for several numbers, difficulties, variants and papers: the same number must give the same sheet,
+everything must be on the paper and large enough to read, and the game must keep its own promises — a sudoku has one
+solution, a maze one way through, ships don't touch, a crossword's words cross on the same letters, sums add up. A
+module gives `data` beside its drawing for that (the app ignores it). `publish.py` runs the check first and signs
+nothing if a game fails.
+
 ## Publishing
 
 ```
@@ -42,5 +55,8 @@ catalog names each module's length and SHA-256, so a module is trusted through i
 - To withdraw a version: add `"<id>@<version>"` to `revoked` in `catalog.json`, then publish; the app removes it.
 - The sequence number only goes up: the app refuses a catalog older than one it has seen.
 
-The modules are run for real, in the app's sandbox, by `DeviceKitTests/PrintGameModuleTests` (the same number gives
-the same sheet; the sheet fits each paper; a module that never finishes is stopped).
+Every game is a module — the ones that come with the app too: the app carries this catalog and its modules as they
+were when it was built (so they work with no network), and takes newer versions and new games from here.
+
+In the app's own repository the modules are also run in the app's sandbox (`DeviceKitTests/PrintGameModuleTests`), and
+`publish.py` copies the signed catalog into the app.

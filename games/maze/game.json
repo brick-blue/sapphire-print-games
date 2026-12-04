@@ -1,0 +1,25 @@
+{
+  "id": "maze",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  "names": [
+    "лабиринт",
+    "maze",
+    "labyrinth"
+  ],
+  "summary": {
+    "en": "One way through, top to bottom",
+    "ru": "Один путь сверху вниз"
+  },
+  "variants": "",
+  "input": "none",
+  "usesDifficulty": true,
+  "usesSeed": true,
+  "hasAnswers": true,
+  "license": "MIT",
+  "author": "Sapphire"
+}
