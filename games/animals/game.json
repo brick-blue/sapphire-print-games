@@ -1,0 +1,9 @@
+{
+  "id": "animals", "version": "1.0.0", "api": 2,
+  "title": {"en": "Find the Animal", "ru": "Найди животное"},
+  "names": ["найди животн", "животны", "зверей", "зверят", "find the animal", "animals"],
+  "summary": {"en": "One animal at the top, a sheet full of animals below: how many times is it there? For children", "ru": "Одно животное сверху и лист со зверями: сколько раз оно встречается? Для детей"},
+  "variants": "", "input": "none", "usesDifficulty": true, "usesSeed": true, "hasAnswers": true,
+  "packs": ["openmoji-black"],
+  "license": "MIT; icons: OpenMoji, CC BY-SA 4.0", "author": "Sapphire"
+}

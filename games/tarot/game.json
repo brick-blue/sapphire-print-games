@@ -1,0 +1,10 @@
+{
+  "id": "tarot", "version": "1.0.0", "api": 2,
+  "title": {"en": "Tarot", "ru": "Таро"},
+  "names": ["таро", "tarot", "расклад"],
+  "summary": {"en": "A spread of tarot cards with a reading. The first call tells the cards drawn and prints nothing; then call again with the same seed and text: your reading of them", "ru": "Расклад карт Таро с толкованием"},
+  "variants": "how many cards (1–10, three by default): \"3 карты\"; major arcana only; upright (no reversed cards); cards only (no reading)",
+  "input": "none", "usesDifficulty": false, "usesSeed": true, "hasAnswers": false,
+  "packs": ["tarot-rws"], "bundled": false,
+  "license": "MIT", "author": "Sapphire"
+}

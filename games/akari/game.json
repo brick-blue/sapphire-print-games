@@ -1,0 +1,26 @@
+{
+  "id": "akari",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Akari",
+    "ru": "Акари"
+  },
+  "names": [
+    "акари",
+    "лампочк",
+    "akari",
+    "light up"
+  ],
+  "summary": {
+    "en": "Light every cell with bulbs that never see each other; one solution",
+    "ru": "Осветите все клетки лампочками, которые не видят друг друга; решение одно"
+  },
+  "variants": "",
+  "input": "none",
+  "usesDifficulty": true,
+  "usesSeed": true,
+  "hasAnswers": true,
+  "license": "MIT",
+  "author": "Sapphire"
+}

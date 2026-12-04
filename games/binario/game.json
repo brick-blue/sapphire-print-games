@@ -1,0 +1,29 @@
+{
+  "id": "binario",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Binario",
+    "ru": "Бинарио"
+  },
+  "names": [
+    "бинарио",
+    "binario",
+    "такузу",
+    "takuzu",
+    "бинарн",
+    "binary puzzle",
+    "нули и единицы"
+  ],
+  "summary": {
+    "en": "A grid of 0s and 1s with one solution",
+    "ru": "Сетка из нулей и единиц с единственным решением"
+  },
+  "variants": "",
+  "input": "none",
+  "usesDifficulty": true,
+  "usesSeed": true,
+  "hasAnswers": true,
+  "license": "MIT",
+  "author": "Sapphire"
+}

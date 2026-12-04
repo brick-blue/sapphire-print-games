@@ -1,0 +1,28 @@
+{
+  "id": "kendoku",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Kendoku",
+    "ru": "Кендоку"
+  },
+  "names": [
+    "кендоку",
+    "kendoku",
+    "кенкен",
+    "kenken",
+    "кен-кен",
+    "ken-ken"
+  ],
+  "summary": {
+    "en": "A Latin square with arithmetic cages and one solution",
+    "ru": "Латинский квадрат с арифметическими блоками и единственным решением"
+  },
+  "variants": "",
+  "input": "none",
+  "usesDifficulty": true,
+  "usesSeed": true,
+  "hasAnswers": true,
+  "license": "MIT",
+  "author": "Sapphire"
+}

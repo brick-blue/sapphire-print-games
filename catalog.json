@@ -1,7 +1,74 @@
 {
   "format": 1,
-  "sequence": 4,
+  "sequence": 6,
   "games": [
+    {
+      "id": "akari",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Akari",
+        "ru": "Акари"
+      },
+      "names": [
+        "акари",
+        "лампочк",
+        "akari",
+        "light up"
+      ],
+      "summary": {
+        "en": "Light every cell with bulbs that never see each other; one solution",
+        "ru": "Осветите все клетки лампочками, которые не видят друг друга; решение одно"
+      },
+      "variants": "",
+      "input": "none",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/akari/1.0.0/game.js",
+        "sha256": "9d5b6dd6c65759fca507e8881ece43e9ee96027602c79a0b48a3eea6fd824d4a",
+        "size": 8595
+      }
+    },
+    {
+      "id": "animals",
+      "version": "1.0.0",
+      "api": 2,
+      "title": {
+        "en": "Find the Animal",
+        "ru": "Найди животное"
+      },
+      "names": [
+        "найди животн",
+        "животны",
+        "зверей",
+        "зверят",
+        "find the animal",
+        "animals"
+      ],
+      "summary": {
+        "en": "One animal at the top, a sheet full of animals below: how many times is it there? For children",
+        "ru": "Одно животное сверху и лист со зверями: сколько раз оно встречается? Для детей"
+      },
+      "variants": "",
+      "input": "none",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "packs": [
+        "openmoji-black"
+      ],
+      "license": "MIT; icons: OpenMoji, CC BY-SA 4.0",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/animals/1.0.0/game.js",
+        "sha256": "65a64ce565f8811c915e5e0ac322c52db70d7adfb5045f4448040f322b7c145f",
+        "size": 3225
+      }
+    },
     {
       "id": "battleship",
       "version": "1.0.0",
@@ -34,6 +101,40 @@
       }
     },
     {
+      "id": "binario",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Binario",
+        "ru": "Бинарио"
+      },
+      "names": [
+        "бинарио",
+        "binario",
+        "такузу",
+        "takuzu",
+        "бинарн",
+        "binary puzzle",
+        "нули и единицы"
+      ],
+      "summary": {
+        "en": "A grid of 0s and 1s with one solution",
+        "ru": "Сетка из нулей и единиц с единственным решением"
+      },
+      "variants": "",
+      "input": "none",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/binario/1.0.0/game.js",
+        "sha256": "c920eebeae1e16aad33f26318bd5d6648aca43a31490d5ec129a2dff7f41589f",
+        "size": 5651
+      }
+    },
+    {
       "id": "crossword",
       "version": "1.0.0",
       "api": 1,
@@ -60,6 +161,39 @@
         "path": "games/crossword/1.0.0/game.js",
         "sha256": "ddd726a23d2d9916abed8fe5bce902515b4fd50de0c0d542da9d5339178edafb",
         "size": 8672
+      }
+    },
+    {
+      "id": "kendoku",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Kendoku",
+        "ru": "Кендоку"
+      },
+      "names": [
+        "кендоку",
+        "kendoku",
+        "кенкен",
+        "kenken",
+        "кен-кен",
+        "ken-ken"
+      ],
+      "summary": {
+        "en": "A Latin square with arithmetic cages and one solution",
+        "ru": "Латинский квадрат с арифметическими блоками и единственным решением"
+      },
+      "variants": "",
+      "input": "none",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/kendoku/1.0.0/game.js",
+        "sha256": "e75ac180f992e82d03b101175ae0b21de407e8360f916a3febea4963076ea5f1",
+        "size": 9270
       }
     },
     {
@@ -158,6 +292,73 @@
       }
     },
     {
+      "id": "pythagorean",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Pythagorean Square",
+        "ru": "Квадрат Пифагора"
+      },
+      "names": [
+        "квадрат пифагора",
+        "пифагор",
+        "психоматриц",
+        "pythagor",
+        "psychomatrix",
+        "нумеролог"
+      ],
+      "summary": {
+        "en": "A 3×3 table from a date of birth, with a short decoding",
+        "ru": "Таблица 3×3 по дате рождения с короткой расшифровкой"
+      },
+      "variants": "the date of birth, like \"15.03.1990\" — required",
+      "input": "none",
+      "usesDifficulty": false,
+      "usesSeed": false,
+      "hasAnswers": false,
+      "license": "MIT",
+      "author": "Sapphire",
+      "bundled": false,
+      "file": {
+        "path": "games/pythagorean/1.0.0/game.js",
+        "sha256": "adbeafed944ae7d0370ad9fce9aa91b63aa5cd2ecf8be8860b3839baed29813c",
+        "size": 5294
+      }
+    },
+    {
+      "id": "slitherlink",
+      "version": "1.0.0",
+      "api": 1,
+      "title": {
+        "en": "Slitherlink",
+        "ru": "Слизерлинк"
+      },
+      "names": [
+        "слизерлинк",
+        "слитерлинк",
+        "slitherlink",
+        "slither link",
+        "петл",
+        "loop the loop"
+      ],
+      "summary": {
+        "en": "One closed loop along the dots, by the numbers",
+        "ru": "Одна замкнутая петля по точкам, по числам в клетках"
+      },
+      "variants": "",
+      "input": "none",
+      "usesDifficulty": true,
+      "usesSeed": true,
+      "hasAnswers": true,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/slitherlink/1.0.0/game.js",
+        "sha256": "6711d93fc763c38993aa9bb50f71646f6cc934d7de06096cc224a8480507ebf8",
+        "size": 11951
+      }
+    },
+    {
       "id": "sudoku",
       "version": "1.0.0",
       "api": 1,
@@ -184,6 +385,40 @@
         "path": "games/sudoku/1.0.0/game.js",
         "sha256": "3ced9c0075a514364eee61fcbd0588fede14f95b61f8ef80f463d727de15e32a",
         "size": 4280
+      }
+    },
+    {
+      "id": "tarot",
+      "version": "1.0.0",
+      "api": 2,
+      "title": {
+        "en": "Tarot",
+        "ru": "Таро"
+      },
+      "names": [
+        "таро",
+        "tarot",
+        "расклад"
+      ],
+      "summary": {
+        "en": "A spread of tarot cards with a reading. The first call tells the cards drawn and prints nothing; then call again with the same seed and text: your reading of them",
+        "ru": "Расклад карт Таро с толкованием"
+      },
+      "variants": "how many cards (1–10, three by default): \"3 карты\"; major arcana only; upright (no reversed cards); cards only (no reading)",
+      "input": "none",
+      "usesDifficulty": false,
+      "usesSeed": true,
+      "hasAnswers": false,
+      "packs": [
+        "tarot-rws"
+      ],
+      "bundled": false,
+      "license": "MIT",
+      "author": "Sapphire",
+      "file": {
+        "path": "games/tarot/1.0.0/game.js",
+        "sha256": "42abff2ada6f062ee6f6d8e45f08c45ee5777e003fdb1c4d8f59fb47f5410360",
+        "size": 5137
       }
     },
     {
@@ -247,6 +482,50 @@
         "path": "games/wordsearch/1.0.0/game.js",
         "sha256": "b0db7ffd523017b4f78404537dfa5e55889260db4617313958308beae290dd47",
         "size": 4433
+      }
+    }
+  ],
+  "packs": [
+    {
+      "id": "openmoji-black",
+      "version": "17.0.0",
+      "kind": "svg",
+      "title": "OpenMoji (black)",
+      "license": "CC BY-SA 4.0",
+      "attribution": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0",
+      "source": "https://openmoji.org",
+      "file": {
+        "path": "packs/openmoji-black/openmoji-black-17.0.0.pack",
+        "sha256": "de768e5d032d514af3a661e8ce7159d3da49e169285f290f524d689b5be58469",
+        "size": 3239630
+      }
+    },
+    {
+      "id": "openmoji-color",
+      "version": "17.0.0",
+      "kind": "svg",
+      "title": "OpenMoji (color)",
+      "license": "CC BY-SA 4.0",
+      "attribution": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0",
+      "source": "https://openmoji.org",
+      "file": {
+        "path": "packs/openmoji-color/openmoji-color-17.0.0.pack",
+        "sha256": "ea9c56cfc35835db295b0a283353600098380f262265e04c6a07115872050485",
+        "size": 4845774
+      }
+    },
+    {
+      "id": "tarot-rws",
+      "version": "1.0.0",
+      "kind": "png",
+      "title": "Rider–Waite–Smith tarot, line drawings",
+      "license": "Public domain",
+      "attribution": "Drawn by Pamela Colman Smith for A. E. Waite's “The Pictorial Key to the Tarot” (1911). Public domain.",
+      "source": "https://en.wikipedia.org/wiki/Rider–Waite_Tarot",
+      "file": {
+        "path": "packs/tarot-rws/tarot-rws-1.0.0.pack",
+        "sha256": "7d2022f847759da08f64317090f663c51b7bbc7e0cc655ec29ef40eb240a5fc4",
+        "size": 739010
       }
     }
   ],

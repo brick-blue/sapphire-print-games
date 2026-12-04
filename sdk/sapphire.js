@@ -1,4 +1,4 @@
-// What a printed game's module is given to work with (contract 1). The same file is in the app and in the games'
+// What a printed game's module is given to work with (contract 2: pictures from packs, the model's own text). The same file is in the app and in the games'
 // repository (sdk/): a module that works with it there works with it here.
 //
 // A module is one file that defines   function level(input) { … return { field, answer, … } }
@@ -101,11 +101,19 @@ const sapphire = (() => {
         self.y = top + cell * rows;
         return { x: left, y: top };
       },
+      // A picture from one of the game's packs (game.json "packs"), fitted into the box; turn: 180 for upside down.
+      image(pack, name, x, y, width, height, { turn = 0 } = {}) {
+        items.push({ t: 'image', pack, name: String(name), x, y, w: width, h: height, turn });
+      },
       // What a level gives back as its field or its answer.
       done() { return { height: Math.ceil(self.y), items }; },
     };
     return self;
   }
 
-  return Object.freeze({ api: 1, random, canvas, type: Object.freeze(type), fits, wrap });
+  // An emoji's name in the OpenMoji packs: its code points, in hexadecimal ("🐱" → "1F431").
+  const emoji = (character) => Array.from(String(character)).map((part) => part.codePointAt(0)).filter((code) => code !== 0xFE0F)
+    .map((code) => code.toString(16).toUpperCase().padStart(4, '0')).join('-');
+
+  return Object.freeze({ api: 2, random, canvas, type: Object.freeze(type), fits, wrap, emoji });
 })();

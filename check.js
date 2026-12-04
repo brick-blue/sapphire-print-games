@@ -35,6 +35,7 @@ function sheet(game, drawing, sheetPaper, name) {
   const { height, items } = drawing;
   if (!Number.isFinite(height) || height < 0 || height > 5600) fail(game, `${name} is ${height} dots tall`);
   if (items.length > 20000) fail(game, `${name} has ${items.length} things`);
+  if (items.filter((item) => item.t === 'image').length > 80) fail(game, `${name} has more than 80 pictures`);
   const across = (value) => Number.isFinite(value) && value >= -1 && value <= sheetPaper.width + 1;
   const down = (value) => Number.isFinite(value) && value >= -1 && value <= height + 1;
   for (const item of items) {
@@ -47,6 +48,14 @@ function sheet(game, drawing, sheetPaper, name) {
       const length = Array.from(item.s).length;
       if (length > 200) fail(game, `${name}: a line of ${length} characters`);
       if (item.size < (length <= 2 ? 12 : 18)) fail(game, `${name}: “${item.s}” at ${item.size} dots is too small to read`);
+    } else if (item.t === 'image') {
+      if (!across(item.x) || !across(item.x + item.w) || !down(item.y) || !down(item.y + item.h) || !(item.w >= 8) || !(item.h >= 8)) {
+        fail(game, `${name}: a picture outside (${JSON.stringify(item)})`);
+      }
+      if (!sheet.packs.includes(item.pack)) fail(game, `${name}: a picture from “${item.pack}”, which game.json doesn't name in "packs"`);
+      if (!/^[A-Za-z0-9_-]{1,60}$/.test(item.name)) fail(game, `${name}: a picture called “${item.name}”`);
+      const names = sheet.names[item.pack];
+      if (names && !names.has(item.name)) fail(game, `${name}: the pack “${item.pack}” has no picture “${item.name}”`);
     } else if (item.t === 'fill') {
       if (!across(item.x) || !across(item.x + item.w) || !down(item.y) || !down(item.y + item.h)) fail(game, `${name}: a box outside (${JSON.stringify(item)})`);
     } else {
@@ -174,19 +183,40 @@ const promises = {
 };
 
 const variants = { battleship: ['', 'filled'], tictactoe: ['', 'ultimate', 'порядок и хаос'], math: ['1 класс', '3 класс', '5 класс'] };
+
+// A game may bring its own check beside its module: games/<id>/check.js exporting
+//   { variants: ['', …], text: 'the model\'s words, for a game that prints them', promise(data, input) → null | 'what is broken' }
+for (const id of fs.readdirSync(path.join(here, 'games'))) {
+  const own = path.join(here, 'games', id, 'check.js');
+  if (!fs.existsSync(own)) continue;
+  const brought = require(own);
+  if (brought.promise) promises[id] = brought.promise;
+  if (brought.variants) variants[id] = brought.variants;
+}
 const asked = process.argv.slice(2);
 let checked = 0;
 for (const meta of fs.readdirSync(path.join(here, 'games')).sort()) {
   if (asked.length && !asked.includes(meta)) continue;
   const game = JSON.parse(fs.readFileSync(path.join(here, 'games', meta, 'game.json'), 'utf8'));
+  const ownCheck = path.join(here, 'games', meta, 'check.js');
+  const check = fs.existsSync(ownCheck) ? require(ownCheck) : null;
   const code = fs.readFileSync(path.join(here, 'games', game.id, game.version, 'game.js'), 'utf8');
+  // The packs its pictures may come from, and (where the pack is built here) the names it has.
+  sheet.packs = game.packs || [];
+  sheet.names = {};
+  for (const pack of sheet.packs) {
+    const index = path.join(here, 'packs', pack, 'names.json');
+    if (fs.existsSync(index)) sheet.names[pack] = new Set(JSON.parse(fs.readFileSync(index, 'utf8')));
+  }
+  if (sheet.packs.length && game.api < 2) fail(game.id, 'a game with pictures is of contract 2 ("api": 2)');
+  const text = (check && check.text) || '';
   if (Buffer.byteLength(code) > 256 * 1024) fail(game.id, 'its file is larger than 256 KB');
   let levels = 0;
   for (const difficulty of ['easy', 'medium', 'hard']) {
     for (const variant of variants[game.id] || ['']) {
       for (const dots of [384, 576, 832]) {
         for (const seed of ['100', '482913', '999999', '18446744073709551000']) {
-          const input = { api: 1, seed, difficulty, variant, language: seed === '100' ? 'en' : 'ru', words: game.input === 'words' ? words : [], paper: paper(dots) };
+          const input = { api: 2, seed, difficulty, variant, language: seed === '100' ? 'en' : 'ru', words: game.input === 'words' ? words : [], text, paper: paper(dots) };
           const started = Date.now();
           const made = run(code, input);
           if (Date.now() - started > 1500) fail(game.id, `${Date.now() - started} ms for one level (${difficulty}, ${seed})`);
@@ -206,13 +236,13 @@ for (const meta of fs.readdirSync(path.join(here, 'games')).sort()) {
   }
   // One number, another sheet: the number matters (for the games that use it).
   if (game.usesSeed) {
-    const input = (seed) => ({ api: 1, seed, difficulty: 'medium', variant: '', language: 'ru', words: game.input === 'words' ? words : [], paper: paper(384) });
+    const input = (seed) => ({ api: 2, seed, difficulty: 'medium', variant: (variants[game.id] || [''])[0], language: 'ru', words: game.input === 'words' ? words : [], text, paper: paper(384) });
     if (JSON.stringify(run(code, input('1')).field) === JSON.stringify(run(code, input('2')).field)) fail(game.id, 'two numbers gave one sheet');
   }
   // A game that takes words says what it needs when it has none.
   if (game.input === 'words') {
     let said = '';
-    try { run(code, { api: 1, seed: '1', difficulty: 'medium', variant: '', language: 'ru', words: [], paper: paper(384) }); } catch (error) { said = error.message; }
+    try { run(code, { api: 2, seed: '1', difficulty: 'medium', variant: '', language: 'ru', words: [], text: '', paper: paper(384) }); } catch (error) { said = error.message; }
     if (!said.includes('needs its words')) fail(game.id, 'without words it doesn\'t say what it needs');
   }
   console.log(`ok  ${game.id}@${game.version}: ${levels} levels`);

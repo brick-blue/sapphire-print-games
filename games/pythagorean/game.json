@@ -1,0 +1,29 @@
+{
+  "id": "pythagorean",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Pythagorean Square",
+    "ru": "Квадрат Пифагора"
+  },
+  "names": [
+    "квадрат пифагора",
+    "пифагор",
+    "психоматриц",
+    "pythagor",
+    "psychomatrix",
+    "нумеролог"
+  ],
+  "summary": {
+    "en": "A 3×3 table from a date of birth, with a short decoding",
+    "ru": "Таблица 3×3 по дате рождения с короткой расшифровкой"
+  },
+  "variants": "the date of birth, like \"15.03.1990\" — required",
+  "input": "none",
+  "usesDifficulty": false,
+  "usesSeed": false,
+  "hasAnswers": false,
+  "license": "MIT",
+  "author": "Sapphire",
+  "bundled": false
+}

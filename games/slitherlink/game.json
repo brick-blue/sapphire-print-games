@@ -1,0 +1,28 @@
+{
+  "id": "slitherlink",
+  "version": "1.0.0",
+  "api": 1,
+  "title": {
+    "en": "Slitherlink",
+    "ru": "Слизерлинк"
+  },
+  "names": [
+    "слизерлинк",
+    "слитерлинк",
+    "slitherlink",
+    "slither link",
+    "петл",
+    "loop the loop"
+  ],
+  "summary": {
+    "en": "One closed loop along the dots, by the numbers",
+    "ru": "Одна замкнутая петля по точкам, по числам в клетках"
+  },
+  "variants": "",
+  "input": "none",
+  "usesDifficulty": true,
+  "usesSeed": true,
+  "hasAnswers": true,
+  "license": "MIT",
+  "author": "Sapphire"
+}

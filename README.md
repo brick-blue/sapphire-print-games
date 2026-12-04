@@ -60,3 +60,23 @@ were when it was built (so they work with no network), and takes newer versions 
 
 In the app's own repository the modules are also run in the app's sandbox (`DeviceKitTests/PrintGameModuleTests`), and
 `publish.py` copies the signed catalog into the app.
+
+## Pictures (contract 2)
+
+A game may draw pictures from packs named in its `game.json` (`"api": 2`, `"packs": ["tarot-rws"]`):
+`canvas.image(pack, name, x, y, width, height, { turn: 180 })`. For OpenMoji, `sapphire.emoji("🐱")` gives an icon's
+name. A game that prints the model's own words gets them in `input.text` (the function's `text` argument): the usual
+way is to throw an error that tells the model what was drawn and asks it to call again with the same seed and `text`
+(see `games/tarot`).
+
+A pack is one file, `packs/<id>/<id>-<version>.pack`, built by `packs/build.py` and named in the catalog with its
+SHA-256, licence and attribution, like a module. The app fetches a pack the first time a picture from it is needed and
+keeps it; nothing of a pack comes with the app.
+
+| Pack | What | Licence |
+| --- | --- | --- |
+| `openmoji-black`, `openmoji-color` | OpenMoji 17.0.0, SVG, with an `index` entry (code, emoji, name, tags, group) | CC BY-SA 4.0 — openmoji.org |
+| `tarot-rws` | The Rider–Waite–Smith deck's line drawings (1909), 1-bit PNG, `0`…`77` | Public domain |
+
+`"bundled": false` in `game.json` keeps a game out of the app's own copy (it's fetched at the first request); games
+with packs are never bundled.
