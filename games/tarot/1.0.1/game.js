@@ -37,10 +37,10 @@ function level(input, random) {
   const reading = String(input.text || '').trim();
   if (!reading && !cardsOnly) {
     // Nothing is printed yet: the cards are told, and the reading is asked for.
-    throw new Error('nothing is printed yet. The cards drawn for number ' + input.seed + ': ' + told('en') + '. Now write a reading of exactly these cards, in '
-      + 'the user\'s language, for their question if they gave one (plain text, under 1200 characters, as entertainment — no predictions about health, money '
-      + 'or death, no advice to act on), and call again with seed ' + input.seed + ', the same variant, and text: the reading. To print the cards alone, add '
-      + '"cards only" to the variant');
+    throw new Error('next: Nothing is printed yet — this was the draw. Cards for number ' + input.seed + ': ' + told('en') + '. Do not answer the user yet. '
+      + 'Write a reading of exactly these cards in the user\'s language (plain text, under 1200 characters, as entertainment: no predictions about health, '
+      + 'money or death), then call print_game again with preset tarot, seed ' + input.seed + ', the same variant and action, and text: the reading. '
+      + '(For the cards alone, add "cards only" to the variant.)');
   }
 
   const paper = input.paper;

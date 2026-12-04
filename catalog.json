@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "sequence": 6,
+  "sequence": 7,
   "games": [
     {
       "id": "akari",
@@ -389,7 +389,7 @@
     },
     {
       "id": "tarot",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "api": 2,
       "title": {
         "en": "Tarot",
@@ -416,9 +416,9 @@
       "license": "MIT",
       "author": "Sapphire",
       "file": {
-        "path": "games/tarot/1.0.0/game.js",
-        "sha256": "42abff2ada6f062ee6f6d8e45f08c45ee5777e003fdb1c4d8f59fb47f5410360",
-        "size": 5137
+        "path": "games/tarot/1.0.1/game.js",
+        "sha256": "a1551a395b204c8cbc0a92d812e1ccb943bcea26464198b42650fc4a1900894e",
+        "size": 5152
       }
     },
     {
